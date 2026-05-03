@@ -1,0 +1,47 @@
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "MiniTP"
+screenGui.Parent = game:GetService("CoreGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 180, 0, 45)
+frame.Position = UDim2.new(0.5, -90, 0.1, 0)
+frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+frame.Active = true
+frame.Draggable = true
+frame.Parent = screenGui
+
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 8)
+
+local layout = Instance.new("UIListLayout", frame)
+layout.FillDirection = Enum.FillDirection.Horizontal
+layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+layout.VerticalAlignment = Enum.VerticalAlignment.Center
+layout.Padding = UDim.new(0, 8)
+
+local savedPos = nil
+
+local function createBtn(text, color)
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(0, 75, 0, 30)
+    btn.BackgroundColor3 = color
+    btn.Text = text
+    btn.TextColor3 = Color3.new(1, 1, 1)
+    btn.Font = Enum.Font.GothamBold
+    btn.TextSize = 13
+    btn.Parent = frame
+    Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 6)
+    return btn
+end
+
+local setBtn = createBtn("Set", Color3.fromRGB(50, 150, 50))
+local tpBtn = createBtn("Teleport", Color3.fromRGB(50, 100, 150))
+
+setBtn.MouseButton1Click:Connect(function()
+    local root = game.Players.LocalPlayer.Character and game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+    if root then savedPos = root.CFrame end
+end)
+
+tpBtn.MouseButton1Click:Connect(function()
+    local root = game.Players.LocalPlayer.Character and game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+    if root and savedPos then root.CFrame = savedPos end
+end)
